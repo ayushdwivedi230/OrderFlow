@@ -24,6 +24,7 @@ from backend.app.api.dashboard import router as dashboard_router
 from backend.app.api.fraud_review import router as fraud_review_router
 from backend.app.api.operations import router as operations_router
 from backend.app.api.orders import router as orders_router
+from backend.app.api.procurement import router as procurement_router
 from backend.app.api.products import router as products_router
 from backend.app.api.storefronts import router as storefronts_router
 from backend.app.api.websocket import router as websocket_router
@@ -130,6 +131,7 @@ app.include_router(storefronts_router)
 app.include_router(fraud_review_router)
 app.include_router(orders_router)
 app.include_router(products_router)
+app.include_router(procurement_router)
 app.include_router(customers_router)
 app.include_router(agents_router)
 app.include_router(dashboard_router)

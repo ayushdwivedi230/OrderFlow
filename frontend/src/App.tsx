@@ -34,6 +34,7 @@ import {
   type NavPage,
 } from "./utils/rbac";
 
+const ProcurementPage = lazy(() => import("./pages/ProcurementPage"));
 const StorefrontPage = lazy(() => import("./pages/StorefrontPage"));
 const WorkspacesPage = lazy(() => import("./pages/WorkspacesPage"));
 
@@ -515,6 +516,7 @@ function AppContent() {
               </div>
             ) : (
               <Suspense fallback={<Skeleton className="h-72 w-full" />}>
+                {currentPage === "procurement" && <ProcurementPage key={workspace?.id ?? "none"} workspaceId={workspace?.id ?? null} />}
                 {currentPage === "dashboard" && (
                   <DashboardPage
                     onViewOrder={openOrderDetails}
@@ -752,3 +754,4 @@ export function App() {
 }
 
 export default App;
+

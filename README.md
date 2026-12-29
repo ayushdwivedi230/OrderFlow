@@ -103,3 +103,9 @@ The PostgreSQL-only concurrency test requires a dedicated `TEST_DATABASE_URL`.
 - [Deployment and release guide](docs/DEPLOYMENT.md)
 - [Operations runbook](docs/RUNBOOK.md)
 - [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+
+## OrderFlow 2.0: B2B procurement and simulated financial operations
+
+The enterprise workspace now includes B2B purchase contracts, private-catalog stock reservation, multiple shipments, receipt confirmation, exact invoice matching and separate checker approval. The simulated finance marketplace lets enrolled financier workspaces quote full-invoice discount offers; supplier acceptance is exclusive and winning-financier funding assigns the buyer obligation. Partial payments, reconciliation against imported statement records, organization-scoped balanced journals, operational metrics, risk reviews and notification read state are connected. No real funding/payment integration or regulatory certification.
+
+See [system design](docs/SYSTEM_DESIGN.md), [business workflows](docs/BUSINESS_WORKFLOWS.md), [financial model](docs/FINANCIAL_MODEL.md), [security](docs/SECURITY_MODEL.md), [deployment guide](docs/DEPLOYMENT_GUIDE.md), [interview preparation](docs/INTERVIEW_PREPARATION.md) and [implementation report](docs/IMPLEMENTATION_REPORT.md). Existing public storefront remains available.

@@ -1,6 +1,7 @@
 export type UserRole = "admin" | "fraud_auditor" | "customer" | "operator";
 
 export type NavPage =
+  | "procurement"
   | "dashboard"
   | "customer-overview"
   | "analytics"
@@ -23,6 +24,7 @@ export type NavPage =
   | "settings";
 
 export const ALL_NAV_PAGES: NavPage[] = [
+  "procurement",
   "dashboard",
   "customer-overview",
   "analytics",
@@ -46,6 +48,7 @@ export const ALL_NAV_PAGES: NavPage[] = [
 ];
 
 export const PAGE_ROLE_ALLOWLIST: Record<NavPage, UserRole[] | "PUBLIC"> = {
+  procurement: ["admin", "operator", "fraud_auditor"],
   dashboard: ["admin", "fraud_auditor", "operator"],
   "customer-overview": ["customer"],
   analytics: ["admin", "fraud_auditor"],
@@ -90,6 +93,7 @@ export function getDefaultPageForRole(role: string | null | undefined): NavPage 
 }
 
 export const PAGE_META: Record<NavPage, { title: string; subtitle: string }> = {
+  procurement: { title: "Procurement", subtitle: "Cross-company purchase orders and activity" },
   dashboard: {
     title: "Command Center",
     subtitle: "Real-time fulfillment orchestration, revenue KPIs & active risk alerts",
@@ -171,3 +175,4 @@ export const PAGE_META: Record<NavPage, { title: string; subtitle: string }> = {
     subtitle: "Runtime environment capabilities, security boundaries & demo tools",
   },
 };
+

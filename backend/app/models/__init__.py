@@ -5,6 +5,29 @@ from backend.app.models.idempotency import IdempotencyRecord
 from backend.app.models.inventory import InventoryReservation
 from backend.app.models.order import Order, OrderEvent, OrderHistory, OrderItem
 from backend.app.models.outbox import DeliveredNotification, OutboxEvent
+from backend.app.models.procurement import (
+    ProcurementEvent,
+    ProcurementInvoice,
+    ProcurementInvoiceItem,
+    ProcurementOrganization,
+    ProcurementReservation,
+    ProcurementShipment,
+    ProcurementShipmentItem,
+    PurchaseOrder,
+    PurchaseOrderItem,
+)
+from backend.app.models.procurement_finance import (
+    BankRecord,
+    FinanceArrangement,
+    FinanceOffer,
+    FinanceRequest,
+    Journal,
+    JournalLine,
+    NotificationRead,
+    Obligation,
+    Payment,
+    RiskReview,
+)
 from backend.app.models.product import Product
 from backend.app.models.shipment import Shipment
 from backend.app.models.storefront import StorefrontProfile, StorefrontPurchase
@@ -12,6 +35,25 @@ from backend.app.models.user import AccountAction, AuthSession, RefreshCredentia
 from backend.app.models.workspace import Workspace, WorkspaceInvitation, WorkspaceMember
 
 __all__ = [
+    "NotificationRead",
+    "RiskReview",
+    "BankRecord",
+    "FinanceArrangement",
+    "FinanceOffer",
+    "FinanceRequest",
+    "Journal",
+    "JournalLine",
+    "Obligation",
+    "Payment",
+    "ProcurementInvoice",
+    "ProcurementInvoiceItem",
+    "ProcurementReservation",
+    "ProcurementShipment",
+    "ProcurementShipmentItem",
+    "ProcurementOrganization",
+    "PurchaseOrder",
+    "PurchaseOrderItem",
+    "ProcurementEvent",
     "Customer",
     "Product",
     "Order",

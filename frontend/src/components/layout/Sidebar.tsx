@@ -86,6 +86,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           label: "FRAUD INTELLIGENCE",
           items: [
             { id: "dashboard", label: "Review Overview", icon: LayoutDashboard },
+            { id: "procurement", label: "Procurement", icon: FileText },
             {
               id: "fraud-review",
               label: "Pending Reviews",
@@ -111,6 +112,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           label: "COMMAND CENTER",
           items: [
             { id: "dashboard", label: "Command Center", icon: LayoutDashboard },
+            { id: "procurement", label: "Procurement", icon: FileText },
             { id: "analytics", label: "Analytics", icon: BarChart3 },
             { id: "orders", label: "All Orders", icon: PackageSearch },
             { id: "create-order", label: "Create Order", icon: PlusSquare },
@@ -262,3 +264,4 @@ export const Sidebar: React.FC<SidebarProps> = ({
     </aside>
   );
 };
+
