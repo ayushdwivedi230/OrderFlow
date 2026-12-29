@@ -826,3 +826,83 @@ export const fetchMerchantOrders = (signal?: AbortSignal) =>
 export const dispatchMerchantOrder = (orderId: string, carrier: string, tracking_reference: string) =>
   storefrontRequest<StorefrontPurchase>(`/manage/checkout/orders/${encodeURIComponent(orderId)}/dispatch`,
     storefrontWrite("POST", { carrier, tracking_reference }, true));
+
+export interface ProcurementOrganization {
+  workspace_id: string;
+  kind: "buyer" | "supplier" | "financier" | null;
+  role: string;
+}
+export interface ProcurementLine {
+  id?: string; sku: string; description: string; quantity: number; unit_price: string;
+  tax_percent: string; discount_percent: string; total?: string;
+}
+export interface ProcurementOrder {
+  id: string; buyer_id: string; supplier_id: string; status: string;
+  currency: string; total: string; created_at: string; delivery_address: string;
+  payment_terms_days: number; items?: ProcurementLine[];
+  fulfillment?: { ordered: number; reserved: number; dispatched: number; received: number; status: string; shipments: { id: string; reference: string; items: { item_id: string; quantity: number }[]; dispatched_at: string; received_at: string | null; grn_reference: string | null }[] };
+  invoice?: { id: string; reference: string; status: string; total: string; currency: string; due_at: string; decision_comment: string; items: {item_id: string; quantity: number; unit_price: string; total: string; discrepancies: {field: string; expected: string; actual: string}[]}[] } | null;
+  events?: { action: string; previous_status: string | null; new_status: string; comment: string; created_at: string }[];
+}
+async function procurementRequest<T>(path: string, method = "GET", data?: unknown, key?: string): Promise<T> {
+  const res = await apiRequest(`${API_BASE}/procurement${path}`, {
+    method, workspaceScoped: true,
+    headers: { "Content-Type": "application/json", ...SESSION_HEADERS, ...(key ? { "Idempotency-Key": key } : {}) },
+    body: data === undefined ? undefined : JSON.stringify(data),
+  });
+  return res.json();
+}
+export const getProcurementOrganization = () => procurementRequest<ProcurementOrganization>("/organization");
+export const enrollProcurement = (kind: NonNullable<ProcurementOrganization["kind"]>) =>
+  procurementRequest<ProcurementOrganization>("/organization", "POST", { kind });
+export const listProcurementSuppliers = () => procurementRequest<{id: string; name: string}[]>("/suppliers");
+export const listProcurementOrders = (offset = 0) => procurementRequest<ProcurementOrder[]>(`/purchase-orders?offset=${offset}&limit=50`);
+export const getProcurementOrder = (id: string) => procurementRequest<ProcurementOrder>(`/purchase-orders/${id}`);
+export const createProcurementOrder = (data: { supplier_id: string; delivery_address: string; payment_terms_days: number; items: ProcurementLine[] }, key: string) =>
+  procurementRequest<ProcurementOrder>("/purchase-orders", "POST", data, key);
+export const transitionProcurementOrder = (id: string, action: string, comment: string) =>
+  procurementRequest<ProcurementOrder>(`/purchase-orders/${id}/transition`, "POST", { action, comment });
+
+
+export const reserveProcurementOrder = (id: string) => procurementRequest<ProcurementOrder>(`/purchase-orders/${id}/reserve`, "POST");
+export const releaseProcurementOrder = (id: string) => procurementRequest<ProcurementOrder>(`/purchase-orders/${id}/release`, "POST");
+export const shipProcurementOrder = (id: string, reference: string, items: { item_id: string; quantity: number }[]) =>
+  procurementRequest<ProcurementOrder>(`/purchase-orders/${id}/shipments`, "POST", { reference, items });
+export const receiveProcurementShipment = (id: string, shipmentId: string) =>
+  procurementRequest<ProcurementOrder>(`/purchase-orders/${id}/shipments/${shipmentId}/receive`, "POST");
+
+
+export type InvoiceLine = {item_id: string; quantity: number; unit_price: string; tax_percent: string; discount_percent: string};
+export const submitProcurementInvoice = (id: string, reference: string, items: InvoiceLine[]) =>
+  procurementRequest<ProcurementOrder>(`/purchase-orders/${id}/invoice`, "POST", { reference, items });
+export const decideProcurementInvoice = (id: string, action: "approve"|"reject", comment: string) =>
+  procurementRequest<ProcurementOrder>(`/purchase-orders/${id}/approval`, "POST", { action, comment });
+
+export interface FinanceOffer {id:string; financier_id:string; rate:string; fee:string; charge:string; payout:string; days:number; expires_at:string}
+export interface FinanceView {request_id:string|null; status:string|null; offers:FinanceOffer[]; accepted_offer_id:string|null; funded_at:string|null; creditor_id:string; outstanding:string; payments:{reference:string;amount:string;payee_id:string;created_at:string}[]}
+export interface FinanceOpportunity {id:string;status:string;amount:string;due_at:string;currency:string;offer:FinanceOffer|null;selected:boolean;outstanding:string|null}
+export interface LedgerView {currency:string;total_debit:string;total_credit:string;balanced:boolean;accounts:{account:string;debit:string;credit:string;balance:string}[];journals:{id:string;invoice_id:string;event:string;created_at:string;lines:{account:string;debit:string;credit:string}[]}[]}
+export interface BankRecord {id:string;reference:string;amount:string;status:string;payment_id:string|null}
+export const getOrderFinance = (id:string) => procurementRequest<FinanceView|null>(`/purchase-orders/${id}/finance`);
+export const requestInvoiceFinance = (id:string) => procurementRequest<FinanceView>(`/purchase-orders/${id}/finance/request`,"POST");
+export const cancelInvoiceFinance = (id:string) => procurementRequest<FinanceView>(`/purchase-orders/${id}/finance/cancel`,"POST");
+export const acceptInvoiceOffer = (id:string,offer_id:string) => procurementRequest<FinanceView>(`/purchase-orders/${id}/finance/accept`,"POST",{offer_id});
+export const listFinanceOpportunities = (offset=0) => procurementRequest<FinanceOpportunity[]>(`/finance/opportunities?offset=${offset}&limit=50`);
+export const createInvoiceOffer = (id:string,rate:string,fee:string) => procurementRequest<FinanceOffer>(`/finance/opportunities/${id}/offer`,"POST",{rate,fee});
+export const fundInvoice = (id:string) => procurementRequest<{status:string}>(`/finance/opportunities/${id}/fund`,"POST");
+export const settleInvoice = (id:string,reference:string,amount:string) => procurementRequest<FinanceView>(`/purchase-orders/${id}/payment`,"POST",{reference,amount});
+export const getProcurementLedger = () => procurementRequest<LedgerView>("/ledger");
+export const listBankRecords = () => procurementRequest<BankRecord[]>("/reconciliation");
+export const matchBankRecord = (reference:string,amount:string) => procurementRequest<BankRecord>("/reconciliation","POST",{reference,amount});
+
+export interface ProcurementMetrics {orders:number;order_status:Record<string,number>;purchase_volume:string;invoice_status:Record<string,number>;payable:string;receivable:string;upcoming:string;overdue:string;financing_status:Record<string,number>;financing_cost_or_income:string;risk_count:number}
+export interface ProcurementRisk {key:string;severity:string;rule:string;score:number;detail:string;reference:string;order_id:string|null;reviewed:boolean;comment:string|null}
+export interface ProcurementNotice {id:string;action:string;created_at:string;order_id:string|null;read:boolean}
+export const getProcurementMetrics=()=>procurementRequest<ProcurementMetrics>("/insights");
+export const getProcurementRisk=()=>procurementRequest<ProcurementRisk[]>("/risk");
+export const reviewProcurementRisk=(key:string,comment:string)=>procurementRequest<{reviewed:boolean}>(`/risk/${encodeURIComponent(key)}/review`,"POST",{comment});
+export const getProcurementNotices=()=>procurementRequest<ProcurementNotice[]>("/notifications");
+export const readProcurementNotice=(id:string)=>procurementRequest<{read:boolean}>(`/notifications/${id}/read`,"POST");
+
+export const editProcurementDraft=(id:string,data:{supplier_id:string;delivery_address:string;payment_terms_days:number;items:ProcurementLine[]})=>
+  procurementRequest<ProcurementOrder>(`/purchase-orders/${id}`,"PUT",data);
