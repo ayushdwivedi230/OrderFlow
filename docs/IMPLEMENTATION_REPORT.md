@@ -12,9 +12,9 @@ Baseline: GitHub main be5a9d3. This is an incremental, educational fintech simul
 - Five additive migrations (0009 through 0013), approved invoice journal backfill, idempotent non-production fictional demo seed, documentation and interview guide.
 
 ## Verification
-- Isolated local PostgreSQL 17: migrations through 0013 and repeatable demo seed succeeded. A targeted run of procurement and workspace tests reported 19 passed and one failure caused by the local disabled-background-processing configuration of an existing checkout test. The procurement PostgreSQL concurrency test was included in the run. Full PostgreSQL regression and CI remain release gates.
+- Isolated local PostgreSQL 17: migrations through 0013 and repeatable demo seed succeeded. Fresh isolated PostgreSQL run with background processing correctly configured: 21/21 procurement and workspace tests passed, including the financing concurrency test and existing tenant isolation. Full PostgreSQL regression and CI remain release gates.
 - Frontend TypeScript/Vite build succeeded; 21 Vitest tests passed.
-- Full SQLite backend regression: 409 passed, 11 skipped (PostgreSQL-specific). PostgreSQL-specific locking is not validated by SQLite. Ruff lint/format and Mypy (79 source files) passed.
+- Full SQLite backend regression: 409 passed, 11 skipped (PostgreSQL-specific), 82.95% backend line coverage (80% threshold met). PostgreSQL-specific locking is not validated by SQLite. Ruff lint/format and Mypy (79 source files) passed.
 - No production database or real money was touched.
 
 ## Remaining limitations
@@ -26,3 +26,4 @@ Baseline: GitHub main be5a9d3. This is an incremental, educational fintech simul
 
 ## Demo
 Use scripts/seed_procurement_demo.py only against an isolated non-production database with an operator-supplied password; use fictional buyer, checker, supplier and financiers. See BUSINESS_WORKFLOWS, FINANCIAL_MODEL and INTERVIEW_PREPARATION for the INR 100,000 scenario and how to explain design tradeoffs.
+
