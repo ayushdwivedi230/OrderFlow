@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ArrowDownRight, ArrowLeft, ArrowRight, Box, Check, Eye, EyeOff, PackageCheck, ScanLine, Truck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Box, Check, Eye, EyeOff, PackageCheck, ScanLine, Truck } from "lucide-react";
 import { loginAccount, registerAccount } from "../api";
 import { apiConfiguration } from "../api/config";
 import { OrderFlowLogo } from "../components/layout/OrderFlowLogo";
@@ -14,50 +14,7 @@ const journey = [
   { name: "Dispatch", detail: "Record dispatch and share the confirmed status with the customer.", icon: Truck },
 ];
 
-export function PublicLanding({ onPortal, onCatalog }: {
-  onPortal: (portal: Portal) => void;
-  onCatalog: () => void;
-}) {
-  const [selected, setSelected] = useState(0);
-  return (
-    <div className="of-public">
-      <header className="of-public__top">
-        <a href="#/" aria-label="OrderFlow home"><OrderFlowLogo /></a>
-        <nav aria-label="Public navigation">
-          <a href="#/catalog" onClick={(event) => { event.preventDefault(); onCatalog(); }}>Catalog</a>
-          <button className="of-btn of-btn--plain" onClick={() => onPortal("customer")}>Customer portal <ArrowRight size={15} /></button>
-        </nav>
-      </header>
-      <main className="of-public__body">
-        <section className="of-landing-hero">
-          <div className="of-landing-hero__copy">
-            <p className="of-kicker">Fulfillment operations</p>
-            <h1>Every order.<br />In view.</h1>
-            <p>Intelligent fulfillment. Complete operational visibility.</p>
-            <div className="of-actions">
-              <button className="of-btn of-btn--primary" onClick={() => onPortal("company")}>Open company workspace <ArrowRight size={17} /></button>
-              <button className="of-btn of-btn--outline" onClick={() => onPortal("customer")}>Track my orders</button>
-            </div>
-          </div>
-          <figure className="of-warehouse">
-            <img src={warehouseImage} alt="Isometric fulfillment warehouse with inventory racks, conveyor belts and a loading bay" fetchPriority="high" />
-          </figure>
-        </section>
-        <section className="of-journey" aria-labelledby="journey-title">
-          <div className="of-journey__label"><h2 id="journey-title">From intake to dispatch</h2><ArrowDownRight size={21} aria-hidden="true" /></div>
-          <div className="of-journey__steps" role="group" aria-label="Explore the fulfillment stages">
-            {journey.map(({ name, icon: Icon }, index) => (
-              <button key={name} type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}>
-                <Icon size={16} aria-hidden="true" /> {name}
-              </button>
-            ))}
-          </div>
-          <p aria-live="polite">{journey[selected].detail}</p>
-        </section>
-      </main>
-    </div>
-  );
-}
+export { ProductLanding as PublicLanding } from "./ProductLanding";
 
 export function AccessPage({ portal, onPortal, onAuthenticated }: {
   portal: Portal;

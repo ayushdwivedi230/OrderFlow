@@ -26,6 +26,25 @@ async function injectSession(page: Page, request: APIRequestContext) {
 }
 
 test.describe("OrderFlow End-to-End Fulfillment Flows", () => {
+  test("Public walkthrough is usable without an account on mobile", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: /Every order/ })).toBeVisible();
+    const demo = page.locator("#orderflow-demo");
+    await expect(demo.getByText("Read-only · Illustrative data")).toBeVisible();
+    await demo.getByRole("button", { name: "Next stage" }).click();
+    await expect(demo.getByRole("heading", { name: "Supplier reserves and dispatches stock" })).toBeVisible();
+    await demo.getByRole("button", { name: "Reconcile & audit" }).click();
+    await expect(demo.getByText("Journal debit", { exact: true })).toBeVisible();
+    await demo.getByRole("button", { name: "Replay walkthrough" }).click();
+    await expect(demo.getByText("Stage 1 of 8")).toBeVisible();
+    await demo.getByRole("button", { name: "Retail fulfillment" }).click();
+    await expect(demo.getByText("Stage 1 of 5")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
+    await page.getByRole("button", { name: "Company sign in" }).click();
+    await expect(page.getByRole("heading", { name: "Sign in to your workspace" })).toBeVisible();
+  });
+
   test("Customer places a multi-item order, sees clean fulfillment timeline, and is blocked from internal routes", async ({
     page,
     request,
@@ -67,6 +86,13 @@ test.describe("OrderFlow End-to-End Fulfillment Flows", () => {
   test("Public entry opens customer sign-in and the cart carries two quantities into checkout", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: /Every order/ })).toBeVisible();
+    await page.getByRole("button", { name: "Finance offers", exact: true }).click();
+    await expect(page.getByRole("heading", { name: /approved invoice receives a simulated offer/ })).toBeVisible();
+    await expect(page.getByText("₹98,913.70", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Settlement", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "The buyer records a partial payment" })).toBeVisible();
+    await expect(page.getByText("₹60,000", { exact: true }).last()).toBeVisible();
+    await page.getByRole("button", { name: "Retail fulfillment", exact: true }).click();
     await page.getByRole("button", { name: "Reserve", exact: true }).click();
     await expect(page.getByText(/Hold available stock/)).toBeVisible();
     await page.getByRole("button", { name: "Track my orders" }).click();
