@@ -1,8 +1,8 @@
 # OrderFlow implementation progress
 
-## Working branch
+## Development baseline
 
-Work started from `0d1e7da` on `feat/visual-command-center` and proceeds on `codex/orderflow-ai`. The checkout used for implementation is isolated from the supplied download. Its application data and credentials were excluded.
+This implementation checkpoint started from `0d1e7da` on `feat/visual-command-center`. Application data and credentials were excluded from the development checkout.
 
 ## Milestones
 
