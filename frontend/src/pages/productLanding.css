@@ -217,3 +217,13 @@
 .of-feature-group--retail .of-feature-intro img { height:clamp(220px,27vw,340px); }
 .of-capability-groups { align-items:start; }
 @media(max-width:715px) { .of-feature-group--retail .of-feature-intro img { height:190px; } }
+/* Keep the primary action visible on common short laptop viewports. */
+@media (min-width: 716px) and (max-height: 820px) {
+  .of-product-hero { align-items:start; padding-block:38px 42px; }
+  .of-product-hero-copy { padding-top:24px; }
+  .of-product-hero h1 { font-size:clamp(45px,5.65vw,82px); margin:17px 0 20px; }
+  .of-product-hero-art { height:clamp(180px,21vw,270px); }
+  .of-product-lead { font-size:17px; }
+  .of-product-actions { margin-top:20px; }
+  .of-product-note { margin-top:14px; }
+}
