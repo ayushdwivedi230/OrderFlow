@@ -8,9 +8,9 @@
 
 [Live app](https://ecommerce-frontend-jv3b.onrender.com/) · [Public catalog](https://ecommerce-frontend-jv3b.onrender.com/#/catalog) · [Company sign-in](https://ecommerce-frontend-jv3b.onrender.com/#/sign-in/company) · [OpenAPI](https://ecommerce-backend-2hjr.onrender.com/docs)
 
-![OrderFlow public landing page with its warehouse illustration and company and customer entry points](docs/screenshots/release-landing.webp)
-
 The catalog is public. Customers can create an account from the customer sign-in screen. Company users can create a workspace or join using an invitation from a workspace owner.
+
+The public landing page also includes a login-free, read-only product walkthrough. Explore a fictional ₹100,000 B2B purchase-to-pay transaction or the retail fulfillment pipeline, see the role-specific capabilities and architecture, and then open the actual company or customer workspace. The walkthrough uses local illustrative data only: it does not log in, call the procurement API, change inventory or move money.
 
 ## What you can do
 
