@@ -1,4 +1,4 @@
-# OrderFlow 2.0 - B2B fintech implementation report
+# OrderFlow - B2B fintech implementation report
 
 Baseline: GitHub main be5a9d3. This is an incremental, educational fintech simulation, not a production financial service.
 

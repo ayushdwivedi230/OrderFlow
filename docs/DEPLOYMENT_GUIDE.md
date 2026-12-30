@@ -24,7 +24,7 @@ This guide provides step-by-step instructions for deploying the complete applica
 
 ### Step 2: Deploy Backend Service (FastAPI)
 1. In the same Railway project, click **New** $\rightarrow$ **GitHub Repo**.
-2. Select `ayushdwivedi230/-E-COMMERCE-ORDER-FULFILLMENT-ORCHESTRATOR`.
+2. Select `ayushdwivedi230/OrderFlow`.
 3. In the service settings:
    - **Root Directory:** `/` (or `backend`)
    - **Build Command:** `pip install -r backend/requirements.txt`
@@ -100,7 +100,7 @@ For deploying on any virtual private server (DigitalOcean Droplet, AWS EC2, Lino
 
 ```bash
 # 1. Clone repository on server
-git clone https://github.com/ayushdwivedi230/-E-COMMERCE-ORDER-FULFILLMENT-ORCHESTRATOR.git
+git clone https://github.com/ayushdwivedi230/OrderFlow.git
 cd -E-COMMERCE-ORDER-FULFILLMENT-ORCHESTRATOR
 
 # 2. Build and run all services in background
@@ -119,7 +119,7 @@ Services exposed:
 
 ---
 
-## OrderFlow 2.0 B2B release checklist
+## OrderFlow B2B release checklist
 
 # Deployment and demo
 

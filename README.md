@@ -1,10 +1,10 @@
-# OrderFlow AI
+# OrderFlow
 
-[![CI](https://github.com/ayushdwivedi230/-E-COMMERCE-ORDER-FULFILLMENT-ORCHESTRATOR/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ayushdwivedi230/-E-COMMERCE-ORDER-FULFILLMENT-ORCHESTRATOR/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/ayushdwivedi230/-E-COMMERCE-ORDER-FULFILLMENT-ORCHESTRATOR/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/ayushdwivedi230/-E-COMMERCE-ORDER-FULFILLMENT-ORCHESTRATOR/actions/workflows/codeql.yml)
+[![CI](https://github.com/ayushdwivedi230/OrderFlow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ayushdwivedi230/OrderFlow/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/ayushdwivedi230/OrderFlow/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/ayushdwivedi230/OrderFlow/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**OrderFlow AI is an e-commerce fulfillment application with a customer storefront and a company operations workspace.** Customers browse products, build a cart, and follow recorded shipment events. Operators monitor stock, review exceptions, and inspect how each order moved through fulfillment.
+**OrderFlow is an e-commerce fulfillment application with a customer storefront and a company operations workspace.** Customers browse products, build a cart, and follow recorded shipment events. Operators monitor stock, review exceptions, and inspect how each order moved through fulfillment.
 
 [Live app](https://ecommerce-frontend-jv3b.onrender.com/) · [Public catalog](https://ecommerce-frontend-jv3b.onrender.com/#/catalog) · [Company sign-in](https://ecommerce-frontend-jv3b.onrender.com/#/sign-in/company) · [OpenAPI](https://ecommerce-backend-2hjr.onrender.com/docs)
 
@@ -51,7 +51,7 @@ flowchart LR
 With Git and Docker Compose installed:
 
 ~~~bash
-git clone https://github.com/ayushdwivedi230/-E-COMMERCE-ORDER-FULFILLMENT-ORCHESTRATOR.git orderflow
+git clone https://github.com/ayushdwivedi230/OrderFlow.git orderflow
 cd orderflow
 docker compose up --build -d
 ~~~
@@ -104,7 +104,7 @@ The PostgreSQL-only concurrency test requires a dedicated `TEST_DATABASE_URL`.
 - [Operations runbook](docs/RUNBOOK.md)
 - [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-## OrderFlow 2.0: B2B procurement and simulated financial operations
+## OrderFlow: B2B procurement and simulated financial operations
 
 The enterprise workspace now includes B2B purchase contracts, private-catalog stock reservation, multiple shipments, receipt confirmation, exact invoice matching and separate checker approval. The simulated finance marketplace lets enrolled financier workspaces quote full-invoice discount offers; supplier acceptance is exclusive and winning-financier funding assigns the buyer obligation. Partial payments, reconciliation against imported statement records, organization-scoped balanced journals, operational metrics, risk reviews and notification read state are connected. No real funding/payment integration or regulatory certification.
 

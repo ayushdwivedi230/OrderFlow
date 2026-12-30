@@ -151,7 +151,7 @@ export const Header: React.FC<HeaderProps> = ({
             </IconButton>
           </div>
           <div className="hidden 2xl:flex items-center gap-2 text-[13px] min-w-0">
-            <span className="text-[var(--text-muted)] shrink-0">OrderFlow AI</span>
+            <span className="text-[var(--text-muted)] shrink-0">OrderFlow</span>
             <span className="text-[var(--text-muted)] shrink-0">/</span>
             <span className="font-semibold text-[var(--text-primary)] truncate max-w-[180px]">
               {PAGE_META[currentPage]?.title || currentPage}

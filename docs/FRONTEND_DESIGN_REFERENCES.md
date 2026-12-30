@@ -1,4 +1,4 @@
-# OrderFlow AI design references
+# OrderFlow design references
 
 OrderFlow uses a warm, neutral interface with forest-green controls, compact operating views, and original architectural warehouse and parcel illustrations. Staff see data and exceptions that require action. Customers see a storefront, their cart, and recorded updates on their own orders.
 

@@ -1,4 +1,4 @@
-# OrderFlow AI technical audit
+# OrderFlow technical audit
 
 ## Baseline
 

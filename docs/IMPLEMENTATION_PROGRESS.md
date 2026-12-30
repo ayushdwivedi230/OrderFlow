@@ -1,4 +1,4 @@
-# OrderFlow AI implementation progress
+# OrderFlow implementation progress
 
 ## Working branch
 

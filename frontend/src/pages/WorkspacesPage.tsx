@@ -89,7 +89,7 @@ export default function WorkspacesPage({
 
   return <main className="of-ws">
     <header className="of-ws-header">
-      <a href="#/" aria-label="OrderFlow AI home"><OrderFlowLogo /></a>
+      <a href="#/" aria-label="OrderFlow home"><OrderFlowLogo /></a>
       <button type="button" className="of-text-action" onClick={onBack}><ArrowLeft size={16} /> Back to app</button>
     </header>
     <div className="of-ws-intro">

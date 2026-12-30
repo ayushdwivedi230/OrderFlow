@@ -22,7 +22,7 @@ export function PublicLanding({ onPortal, onCatalog }: {
   return (
     <div className="of-public">
       <header className="of-public__top">
-        <a href="#/" aria-label="OrderFlow AI home"><OrderFlowLogo /></a>
+        <a href="#/" aria-label="OrderFlow home"><OrderFlowLogo /></a>
         <nav aria-label="Public navigation">
           <a href="#/catalog" onClick={(event) => { event.preventDefault(); onCatalog(); }}>Catalog</a>
           <button className="of-btn of-btn--plain" onClick={() => onPortal("customer")}>Customer portal <ArrowRight size={15} /></button>
@@ -94,7 +94,7 @@ export function AccessPage({ portal, onPortal, onAuthenticated }: {
   return (
     <main className="of-access">
       <section className="of-access__art">
-        <a href="#/" aria-label="OrderFlow AI home"><OrderFlowLogo /></a>
+        <a href="#/" aria-label="OrderFlow home"><OrderFlowLogo /></a>
         <div><h2>From shelf<br />to doorstep.</h2><p>Follow the work behind every delivery.</p></div>
         <img src={warehouseImage} alt="" fetchPriority="high" />
         <ol aria-label="Fulfillment stages">{journey.map(({ name }) => <li key={name}><Check size={13} /> {name}</li>)}</ol>

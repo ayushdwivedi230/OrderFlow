@@ -1,4 +1,4 @@
-# System design — OrderFlow 2.0
+# System design — OrderFlow
 
 OrderFlow preserves the original storefront, private merchant operations, inventory engine, authentication, Celery/outbox and observability. A shared procurement domain links independently enrolled buyer, supplier and financier workspaces.
 

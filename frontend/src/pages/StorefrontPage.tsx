@@ -110,7 +110,7 @@ export default function StorefrontPage({ slug, identity }: { slug: string; ident
 
   return <main className="of-ws of-shop" style={{ "--merchant-accent": data?.accent ?? "#286253" } as CSSProperties}>
     <header className="of-ws-header">
-      <a href="#/" aria-label="OrderFlow AI home"><OrderFlowLogo /></a>
+      <a href="#/" aria-label="OrderFlow home"><OrderFlowLogo /></a>
       <a className="of-text-action" href="#/"><ArrowLeft size={16} /> OrderFlow home</a>
     </header>
     {catalog.isPending && <p role="status">Opening the storefront…</p>}
