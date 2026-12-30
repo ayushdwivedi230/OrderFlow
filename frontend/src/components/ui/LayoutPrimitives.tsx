@@ -17,7 +17,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-[var(--border-default)]">
       <div className="min-w-0">
         <div className="flex items-center gap-2.5 flex-wrap">
-          <h1 className="text-[24px] font-semibold leading-8 tracking-[-0.015em] text-[var(--text-primary)]">
+          <h1 className="text-[27px] font-semibold leading-9 tracking-[-0.035em] text-[var(--text-primary)]">
             {title}
           </h1>
           {meta}
@@ -85,7 +85,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
     <Tag
       type={onClick ? "button" : undefined}
       onClick={onClick}
-      className={`text-left w-full bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-[6px] p-4 shadow-[var(--shadow-subtle)] ${
+      className={`text-left w-full bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-[8px] p-5 shadow-[var(--shadow-subtle)] ${
         onClick
           ? "hover:border-[var(--border-strong)] transition-colors cursor-pointer"
           : ""

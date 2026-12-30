@@ -156,7 +156,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <aside
       className={`${collapsed ? "w-16" : "w-52 lg:w-64"
-        } shrink-0 hidden md:flex flex-col bg-[var(--bg-sidebar)] text-[var(--text-sidebar)] border-r border-[var(--border-sidebar)] transition-[width] duration-150 select-none`}
+        } of-workspace-nav shrink-0 hidden md:flex flex-col bg-[var(--bg-sidebar)] text-[var(--text-sidebar)] border-r border-[var(--border-sidebar)] transition-[width] duration-150 select-none`}
     >
       {/* Brand Lockup */}
       <div className="h-14 px-3.5 border-b border-[var(--border-sidebar)] flex items-center justify-between">
@@ -173,7 +173,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onClick={onToggleCollapse}
             title="Collapse sidebar"
             aria-label="Collapse sidebar"
-            className="w-7 h-7 rounded-[6px] inline-flex items-center justify-center text-[var(--text-sidebar-muted)] hover:text-white hover:bg-[var(--bg-sidebar-elevated)] transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-[6px] inline-flex items-center justify-center text-[var(--text-sidebar-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-sidebar-elevated)] transition-colors cursor-pointer"
           >
             <PanelLeftClose className="w-4 h-4" />
           </button>
@@ -187,7 +187,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onClick={onToggleCollapse}
             title="Expand sidebar"
             aria-label="Expand sidebar"
-            className="w-8 h-8 rounded-[6px] inline-flex items-center justify-center text-[var(--text-sidebar-muted)] hover:text-white hover:bg-[var(--bg-sidebar-elevated)] transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-[6px] inline-flex items-center justify-center text-[var(--text-sidebar-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-sidebar-elevated)] transition-colors cursor-pointer"
           >
             <PanelLeftOpen className="w-4 h-4" />
           </button>

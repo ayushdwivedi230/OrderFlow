@@ -14,7 +14,7 @@ const freshLine = (): ProcurementLine => ({ sku: "", description: "", quantity: 
 const inputClass = "w-full rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2 text-sm";
 const button = "rounded-md px-4 py-2 text-sm font-semibold bg-[var(--accent-primary)] text-[var(--text-on-accent)] disabled:opacity-50 disabled:cursor-not-allowed";
 const secondary = "rounded-md border border-[var(--border-default)] px-3 py-2 text-sm disabled:opacity-50";
-const panel = "rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 space-y-4";
+const panel = "of-procurement-panel rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 space-y-4";
 
 export default function ProcurementPage({ workspaceId }: { workspaceId: string | null }) {
   const qc = useQueryClient();
@@ -57,8 +57,8 @@ export default function ProcurementPage({ workspaceId }: { workspaceId: string |
   const actions = !writable || !po ? [] : po.buyer_id === workspaceId
     ? po.status === "draft" ? ["submit", "cancel"] : po.status === "submitted" ? ["cancel"] : []
     : po.status === "submitted" ? ["accept", "reject"] : [];
-  return <div className="space-y-5">
-    <div className={panel}><h2 className="text-lg font-semibold">B2B procurement</h2><p className="text-sm">Create and manage contractual purchase orders between enrolled workspaces. Simulated operations only.</p>
+  return <div className="of-procurement space-y-5">
+    <div className={panel+" of-procurement-intro"}><div className="of-procurement-intro-copy"><h2 className="text-lg font-semibold">B2B procurement</h2><p className="text-sm">Create and manage contractual purchase orders between enrolled workspaces. Simulated operations only.</p></div>
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
       {!enrolled ? org.data?.role === "owner" ? <div className="flex flex-wrap items-center gap-3">
         <label>Organization type <select className={inputClass} value={kind} onChange={e => setKind(e.target.value as typeof kind)}><option value="buyer">Buyer</option><option value="supplier">Supplier</option><option value="financier">Financier</option></select></label>

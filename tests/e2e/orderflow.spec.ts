@@ -30,6 +30,11 @@ test.describe("OrderFlow End-to-End Fulfillment Flows", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
     await expect(page.getByRole("heading", { name: /Every order/ })).toBeVisible();
+    const heroArt = page.getByRole("img", { name: "Editorial still life of procurement documents and shipping equipment" });
+    await expect(heroArt).toBeVisible();
+    await expect.poll(() => heroArt.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(page.getByRole("heading", { name: "Business operations & finance" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Fulfillment & storefront" })).toBeVisible();
     const demo = page.locator("#orderflow-demo");
     await expect(demo.getByText("Read-only · Illustrative data")).toBeVisible();
     await demo.getByRole("button", { name: "Next stage" }).click();

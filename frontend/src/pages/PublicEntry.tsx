@@ -6,7 +6,7 @@ import { OrderFlowLogo } from "../components/layout/OrderFlowLogo";
 import type { AuthSession } from "../types";
 
 export type Portal = "company" | "customer";
-const warehouseImage = "/warehouse-editorial.webp";
+const warehouseImage = "/procurement-editorial.webp";
 const journey = [
   { name: "Receive", detail: "Capture an order and check its details before work starts.", icon: ScanLine },
   { name: "Reserve", detail: "Hold available stock against the confirmed order.", icon: Box },
@@ -52,8 +52,8 @@ export function AccessPage({ portal, onPortal, onAuthenticated }: {
     <main className="of-access">
       <section className="of-access__art">
         <a href="#/" aria-label="OrderFlow home"><OrderFlowLogo /></a>
-        <div><h2>From shelf<br />to doorstep.</h2><p>Follow the work behind every delivery.</p></div>
-        <img src={warehouseImage} alt="" fetchPriority="high" />
+        <div><h2>{portal === "company" ? <>From purchase<br />to payment.</> : <>From shelf<br />to doorstep.</>}</h2><p>{portal === "company" ? "Manage purchasing, fulfillment and finance in one workspace." : "Follow the work behind every delivery."}</p></div>
+        <img src={portal === "company" ? warehouseImage : "/doorstep-editorial.webp"} alt="" fetchPriority="high" />
         <ol aria-label="Fulfillment stages">{journey.map(({ name }) => <li key={name}><Check size={13} /> {name}</li>)}</ol>
       </section>
       <section className="of-access__form">

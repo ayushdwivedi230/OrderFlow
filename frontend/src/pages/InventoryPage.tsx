@@ -314,8 +314,8 @@ export const InventoryPage: React.FC<InventoryPageProps> = ({
                 <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "var(--text-secondary)" }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: "12px" }} />
-                <Bar dataKey="available" name="Available" stackId="a" fill="#059669" />
-                <Bar dataKey="reserved" name="Reserved Holds" stackId="a" fill="#2563EB" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="available" name="Available" stackId="a" fill="#387F5E" />
+                <Bar dataKey="reserved" name="Reserved Holds" stackId="a" fill="#526A85" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

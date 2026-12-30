@@ -6,7 +6,7 @@ import {
   requestInvoiceFinance, settleInvoice, type ProcurementOrder, type ProcurementOrganization, type FinanceOffer,
 } from "../api";
 
-const panel="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 space-y-4";
+const panel="of-procurement-panel of-finance-panel rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 space-y-4";
 const btn="rounded-md bg-[var(--accent-primary)] text-[var(--text-on-accent)] px-4 py-2 text-sm font-semibold disabled:opacity-50";
 const secondary="rounded-md border border-[var(--border-default)] px-3 py-2 text-sm disabled:opacity-50";
 const field="w-full rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2 text-sm";
@@ -51,7 +51,7 @@ export default function FinancePanel({workspaceId,org,order}:{workspaceId:string
   const err=finance.error||opportunities.error||ledger.error||bank.error;
   return <section className={panel}>
     <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="text-lg font-semibold">Financial operations</h3><p className="text-sm">Simulated invoice discounting and accounting. No money moves.</p></div>
-      <div className="flex gap-2 flex-wrap">{(["overview","ledger","reconciliation"] as const).filter(t=>t!=="reconciliation"||org.kind==="buyer").map(t=><button key={t} className={tab===t?btn:secondary} onClick={()=>{setTab(t);setReference("");setAmount("");}}>{t==="overview"?"Finance":t==="ledger"?"Ledger":"Reconciliation"}</button>)}</div>
+      <div className="flex gap-2 flex-wrap">{(["overview","ledger","reconciliation"] as const).filter(t=>t!=="reconciliation"||org.kind==="buyer").map(t=><button key={t} aria-pressed={tab===t} className={tab===t?btn:secondary} onClick={()=>{setTab(t);setReference("");setAmount("");}}>{t==="overview"?"Finance":t==="ledger"?"Ledger":"Reconciliation"}</button>)}</div>
     </div>
     {(error||err)&&<p role="alert" className="text-red-600 text-sm">{error||err?.message}</p>}
     {tab==="overview"&&org.kind==="financier"&&<>

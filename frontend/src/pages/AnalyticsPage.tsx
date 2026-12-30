@@ -38,16 +38,16 @@ interface AnalyticsPageProps {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  DISPATCHED: "#059669",
-  HELD: "#D97706",
-  HELD_FOR_REVIEW: "#F59E0B",
+  DISPATCHED: "#387F5E",
+  HELD: "#B2763E",
+  HELD_FOR_REVIEW: "#C48A4A",
   OUT_OF_STOCK: "#DC2626",
   RETRYING: "#EA580C",
   FAILED: "#B91C1C",
   FAILED_VALIDATION: "#991B1B",
   DEAD_LETTER: "#7F1D1D",
-  RESERVED: "#0D9488",
-  RECEIVED: "#2563EB",
+  RESERVED: "#387F78",
+  RECEIVED: "#526A85",
   CANCELLED: "#64748B",
   REJECTED_FRAUD: "#E11D48",
 };
@@ -201,9 +201,9 @@ export const AnalyticsPage: React.FC<AnalyticsPageProps> = ({
                         }}
                       />
                       <Legend wrapperStyle={{ fontSize: "12px" }} />
-                      <Bar yAxisId="left" dataKey="orders" name="Orders" fill="#2563EB" radius={[4, 4, 0, 0]} maxBarSize={48} />
-                      <Bar yAxisId="left" dataKey="dispatched" name="Dispatched" fill="#059669" radius={[4, 4, 0, 0]} maxBarSize={48} />
-                      <Bar yAxisId="right" dataKey="revenue" name="Revenue ($)" fill="#4F46E5" radius={[4, 4, 0, 0]} maxBarSize={48} />
+                      <Bar yAxisId="left" dataKey="orders" name="Orders" fill="#526A85" radius={[4, 4, 0, 0]} maxBarSize={48} />
+                      <Bar yAxisId="left" dataKey="dispatched" name="Dispatched" fill="#387F5E" radius={[4, 4, 0, 0]} maxBarSize={48} />
+                      <Bar yAxisId="right" dataKey="revenue" name="Revenue ($)" fill="#9A5A43" radius={[4, 4, 0, 0]} maxBarSize={48} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -213,8 +213,8 @@ export const AnalyticsPage: React.FC<AnalyticsPageProps> = ({
                     <AreaChart data={data.daily_trends} margin={{ top: 8, right: 12, left: 0, bottom: 4 }}>
                       <defs>
                         <linearGradient id="anaRev" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#4F46E5" stopOpacity={0.28} />
-                          <stop offset="95%" stopColor="#4F46E5" stopOpacity={0} />
+                          <stop offset="5%" stopColor="#9A5A43" stopOpacity={0.28} />
+                          <stop offset="95%" stopColor="#9A5A43" stopOpacity={0} />
                         </linearGradient>
                       </defs>
                       <CartesianGrid strokeDasharray="3 3" stroke="var(--border-default)" vertical={false} />
@@ -230,9 +230,9 @@ export const AnalyticsPage: React.FC<AnalyticsPageProps> = ({
                         }}
                       />
                       <Legend wrapperStyle={{ fontSize: "12px" }} />
-                      <Area yAxisId="right" type="monotone" dataKey="revenue" name="Revenue ($)" stroke="#4F46E5" fill="url(#anaRev)" strokeWidth={2} />
-                      <Area yAxisId="left" type="monotone" dataKey="orders" name="Orders" stroke="#2563EB" fill="transparent" strokeWidth={2} />
-                      <Area yAxisId="left" type="monotone" dataKey="dispatched" name="Dispatched" stroke="#059669" fill="transparent" strokeWidth={2} />
+                      <Area yAxisId="right" type="monotone" dataKey="revenue" name="Revenue ($)" stroke="#9A5A43" fill="url(#anaRev)" strokeWidth={2} />
+                      <Area yAxisId="left" type="monotone" dataKey="orders" name="Orders" stroke="#526A85" fill="transparent" strokeWidth={2} />
+                      <Area yAxisId="left" type="monotone" dataKey="dispatched" name="Dispatched" stroke="#387F5E" fill="transparent" strokeWidth={2} />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
@@ -306,8 +306,8 @@ export const AnalyticsPage: React.FC<AnalyticsPageProps> = ({
                     <YAxis tick={{ fontSize: 11, fill: "var(--text-secondary)" }} />
                     <Tooltip />
                     <Legend wrapperStyle={{ fontSize: "12px" }} />
-                    <Bar dataKey="avg_ms" name="Avg ms" fill="#2563EB" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="max_ms" name="Max ms" fill="#7C3AED" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="avg_ms" name="Avg ms" fill="#526A85" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="max_ms" name="Max ms" fill="#8B739D" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -326,7 +326,7 @@ export const AnalyticsPage: React.FC<AnalyticsPageProps> = ({
                     <XAxis dataKey="bucket" tick={{ fontSize: 11, fill: "var(--text-secondary)" }} />
                     <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "var(--text-secondary)" }} />
                     <Tooltip />
-                    <Bar dataKey="count" name="Agent Executions" fill="#0D9488" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="count" name="Agent Executions" fill="#387F78" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

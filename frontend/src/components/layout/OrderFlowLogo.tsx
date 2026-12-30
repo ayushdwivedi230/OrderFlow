@@ -20,8 +20,8 @@ export const OrderFlowLogo: React.FC<OrderFlowLogoProps> = ({
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
-          <path d="m12 3 8 4.6v8.8L12 21l-8-4.6V7.6L12 3Z" stroke="#eff6ea" strokeWidth="1.6" strokeLinejoin="round" />
-          <path d="m4 7.6 8 4.6 8-4.6M12 12.2V21M8 5.3l8 4.6" stroke="#aadebd" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="m12 3 8 4.6v8.8L12 21l-8-4.6V7.6L12 3Z" stroke="#f7f5ef" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="m4 7.6 8 4.6 8-4.6M12 12.2V21M8 5.3l8 4.6" stroke="#e5b09b" strokeWidth="1.6" strokeLinejoin="round" />
         </svg>
       </div>
       {!compact && (

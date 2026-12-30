@@ -142,7 +142,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header className="h-14 shrink-0 bg-[var(--bg-surface)] border-b border-[var(--border-default)] px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 sticky top-0 z-20">
+      <header className="of-workspace-header h-14 shrink-0 bg-[var(--bg-surface)] border-b border-[var(--border-default)] px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 sticky top-0 z-20">
         {/* Left: Mobile Menu + Breadcrumb + Quick Order Jump */}
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <div className="md:hidden shrink-0">

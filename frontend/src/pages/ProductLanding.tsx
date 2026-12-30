@@ -69,7 +69,7 @@ export function ProductLanding({ onPortal, onCatalog }: { onPortal: (portal: Por
             </div>
             <p className="of-product-note"><LockKeyhole size={15}/> No account needed for the illustrative demo. No real money moves.</p>
           </div>
-          <div className="of-product-preview" aria-label="Illustrative purchase-to-payment transaction">
+          <div className="of-product-visual"><img className="of-product-hero-art" src="/procurement-editorial.webp" alt="Editorial still life of procurement documents and shipping equipment" fetchPriority="high"/><div className="of-product-preview" aria-label="Illustrative purchase-to-payment transaction">
             <div className="of-preview-top"><span><Workflow size={19}/> Transaction overview</span><span className="of-preview-label">Sample data</span></div>
             <div className="of-preview-head">
               <div><small>PO-DEMO-001</small><h2>Equipment procurement</h2><p>Buyer → Supplier → Financier</p></div>
@@ -88,7 +88,7 @@ export function ProductLanding({ onPortal, onCatalog }: { onPortal: (portal: Por
               ].map(([label, value]) => <div className="of-preview-event" key={label}><Check size={15}/><span>{label}</span><small>{value}</small></div>)}
             </div>
             <button className="of-preview-link" onClick={openDemo}>Walk through this transaction <ArrowDownRight size={16}/></button>
-          </div>
+          </div></div>
         </section>
         <div className="of-product-trust">
           <span><ShieldCheck size={18}/> Workspace-scoped access</span><span><LockKeyhole size={18}/> Transactional inventory</span><span><ClipboardCheck size={18}/> Independent invoice approval</span><span><GitBranch size={18}/> Auditable business events</span>
@@ -124,12 +124,25 @@ export function ProductLanding({ onPortal, onCatalog }: { onPortal: (portal: Por
         </section>
         <section className="of-product-section" id="orderflow-capabilities" aria-labelledby="capabilities-title">
           <div className="of-section-heading"><div><p className="of-product-eyebrow">Platform capabilities</p><h2 id="capabilities-title">One platform. Two connected workflows.</h2></div><p>From operational order processing to the financial records behind B2B trade.</p></div>
-          <div className="of-capability-grid">
-            {capabilities.map(({icon: Icon, title, detail}) => <article className="of-capability" key={title}><div className="of-card-icon"><Icon size={22}/></div><h3>{title}</h3><p>{detail}</p></article>)}
+          <div className="of-capability-groups">
+            <div className="of-feature-group of-feature-group--business">
+              <div className="of-feature-intro">
+                <img src="/finance-editorial.webp" loading="lazy" alt="Invoice documents, calculator and payment records"/>
+                <div><h3>Business operations & finance</h3><p>From approved purchase to reconciled payment.</p></div>
+              </div>
+              <div className="of-capability-grid">{[capabilities[0], capabilities[2], capabilities[3], capabilities[4], capabilities[5]].map(({icon: Icon, title, detail}) => <article className="of-capability" key={title}><div className="of-card-icon"><Icon size={21}/></div><div><h3>{title}</h3><p>{detail}</p></div></article>)}</div>
+            </div>
+            <div className="of-feature-group of-feature-group--retail">
+              <div className="of-feature-intro">
+                <img src="/warehouse-editorial.webp" loading="lazy" alt="Architectural illustration of a warehouse and dispatch center"/>
+                <div><h3>Fulfillment & storefront</h3><p>From product selection through accountable dispatch.</p></div>
+              </div>
+              <div className="of-capability-grid">{[capabilities[1], capabilities[6], capabilities[7]].map(({icon: Icon, title, detail}) => <article className="of-capability" key={title}><div className="of-card-icon"><Icon size={21}/></div><div><h3>{title}</h3><p>{detail}</p></div></article>)}</div>
+            </div>
           </div>
         </section>
         <section className="of-product-section of-product-roles" aria-labelledby="roles-title">
-          <div className="of-role-intro"><div><p className="of-product-eyebrow">Role-based workspaces</p><h2 id="roles-title">Different roles. Shared visibility where it matters.</h2><p>Company members have scoped permissions; enrolled businesses share only the purchase contracts and activities they are authorized to see.</p></div><img src="/warehouse-editorial.webp" loading="lazy" alt="OrderFlow warehouse illustration with storage, packing and dispatch" /></div>
+          <div className="of-role-intro"><div><p className="of-product-eyebrow">Role-based workspaces</p><h2 id="roles-title">Different roles. Shared visibility where it matters.</h2><p>Company members have scoped permissions; enrolled businesses share only the purchase contracts and activities they are authorized to see.</p></div><img src="/doorstep-editorial.webp" loading="lazy" alt="Editorial illustration of a delivery reaching a customer" /></div>
           <div className="of-role-grid">{roles.map(({title, detail, icon: Icon}) => <article key={title}><Icon size={23}/><h3>{title}</h3><p>{detail}</p></article>)}</div>
         </section>
         <section className="of-product-section" id="orderflow-architecture" aria-labelledby="architecture-title">

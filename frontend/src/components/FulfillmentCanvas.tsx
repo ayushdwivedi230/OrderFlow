@@ -579,9 +579,9 @@ export const FulfillmentCanvas: React.FC<FulfillmentCanvasProps> = ({
         source: src,
         target: dst,
         animated,
-        markerEnd: { type: MarkerType.ArrowClosed, color: completed ? "#059669" : "#64748B" },
+        markerEnd: { type: MarkerType.ArrowClosed, color: completed ? "#387F5E" : "#64748B" },
         style: {
-          stroke: completed ? "#059669" : animated ? "#2563EB" : "#94A3B8",
+          stroke: completed ? "#387F5E" : animated ? "#526A85" : "#94A3B8",
           strokeWidth: completed || animated ? 2.2 : 1.5,
         },
       };
@@ -595,8 +595,8 @@ export const FulfillmentCanvas: React.FC<FulfillmentCanvasProps> = ({
         target: "fraud_hold",
         animated: stageMap.get("fraud_hold")?.state === "held",
         label: "Hold Branch",
-        markerEnd: { type: MarkerType.ArrowClosed, color: "#D97706" },
-        style: { stroke: "#D97706", strokeWidth: 2, strokeDasharray: "5 3" },
+        markerEnd: { type: MarkerType.ArrowClosed, color: "#B2763E" },
+        style: { stroke: "#B2763E", strokeWidth: 2, strokeDasharray: "5 3" },
       });
     }
 
