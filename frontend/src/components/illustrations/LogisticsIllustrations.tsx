@@ -116,47 +116,15 @@ export const OrderConfirmedIllustration: React.FC<IllustrationProps> = ({
 );
 
 export const CategoryProductIllustration: React.FC<{
-  category?: string;
+  category?: string | null;
   className?: string;
 }> = ({ category, className = "w-12 h-12" }) => {
   const norm = (category || "").toLowerCase();
-  if (norm.includes("display") || norm.includes("monitor")) {
-    return (
-      <svg viewBox="0 0 56 56" fill="none" className={className} aria-hidden="true">
-        <rect x="6" y="10" width="44" height="28" rx="4" fill="#EEF2FF" stroke="#9A5A43" strokeWidth="1.8" />
-        <rect x="11" y="15" width="34" height="18" rx="2" fill="#C7D2FE" />
-        <path d="M23 38V44H33V38M18 44H38" stroke="#9A5A43" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (norm.includes("audio") || norm.includes("headphone")) {
-    return (
-      <svg viewBox="0 0 56 56" fill="none" className={className} aria-hidden="true">
-        <path d="M14 31V27C14 19.3 20.3 13 28 13C35.7 13 42 19.3 42 27V31" stroke="#8B739D" strokeWidth="2.2" strokeLinecap="round" />
-        <rect x="10" y="28" width="8" height="14" rx="4" fill="#EDE9FE" stroke="#8B739D" strokeWidth="1.8" />
-        <rect x="38" y="28" width="8" height="14" rx="4" fill="#EDE9FE" stroke="#8B739D" strokeWidth="1.8" />
-      </svg>
-    );
-  }
-  if (norm.includes("accessor") || norm.includes("hub")) {
-    return (
-      <svg viewBox="0 0 56 56" fill="none" className={className} aria-hidden="true">
-        <rect x="10" y="20" width="36" height="16" rx="4" fill="#ECFDF5" stroke="#387F78" strokeWidth="1.8" />
-        <rect x="16" y="25" width="6" height="6" rx="1" fill="#387F78" />
-        <rect x="25" y="25" width="6" height="6" rx="1" fill="#387F78" />
-        <rect x="34" y="25" width="6" height="6" rx="1" fill="#387F78" />
-      </svg>
-    );
-  }
-  // Default Peripherals / Keyboard / Computing
-  return (
-    <svg viewBox="0 0 56 56" fill="none" className={className} aria-hidden="true">
-      <rect x="8" y="16" width="40" height="24" rx="4" fill="#F1F2EE" stroke="#526A85" strokeWidth="1.8" />
-      <rect x="13" y="21" width="5" height="4" rx="1" fill="#718CA6" />
-      <rect x="20" y="21" width="5" height="4" rx="1" fill="#718CA6" />
-      <rect x="27" y="21" width="5" height="4" rx="1" fill="#718CA6" />
-      <rect x="34" y="21" width="9" height="4" rx="1" fill="#718CA6" />
-      <rect x="16" y="29" width="24" height="4" rx="1" fill="#1D4ED8" />
-    </svg>
-  );
+  const categoryName = norm.includes("display") || norm.includes("monitor") ? "display"
+    : norm.includes("audio") || norm.includes("headphone") ? "audio"
+    : norm.includes("accessor") || norm.includes("hub") ? "accessory"
+    : norm.includes("peripheral") || norm.includes("keyboard") || norm.includes("computing") ? "keyboard"
+    : null;
+  if (!categoryName) return <EmptyParcelIllustration className={className}/>;
+  return <img src={`/category-${categoryName}.webp`} className={`of-category-art ${className}`} alt="" loading="lazy" decoding="async" />;
 };

@@ -69,7 +69,7 @@ export function ProductLanding({ onPortal, onCatalog }: { onPortal: (portal: Por
             </div>
             <p className="of-product-note"><LockKeyhole size={15}/> No account needed for the illustrative demo. No real money moves.</p>
           </div>
-          <div className="of-product-visual"><img className="of-product-hero-art" src="/procurement-editorial.webp" alt="Editorial still life of procurement documents and shipping equipment" fetchPriority="high"/><div className="of-product-preview" aria-label="Illustrative purchase-to-payment transaction">
+          <div className="of-product-visual"><img className="of-product-hero-art" src="/workspace-3d.webp" alt="3D illustration of a business operations workspace" fetchPriority="high"/><div className="of-product-preview" aria-label="Illustrative purchase-to-payment transaction">
             <div className="of-preview-top"><span><Workflow size={19}/> Transaction overview</span><span className="of-preview-label">Sample data</span></div>
             <div className="of-preview-head">
               <div><small>PO-DEMO-001</small><h2>Equipment procurement</h2><p>Buyer → Supplier → Financier</p></div>
@@ -127,14 +127,14 @@ export function ProductLanding({ onPortal, onCatalog }: { onPortal: (portal: Por
           <div className="of-capability-groups">
             <div className="of-feature-group of-feature-group--business">
               <div className="of-feature-intro">
-                <img src="/finance-editorial.webp" loading="lazy" alt="Invoice documents, calculator and payment records"/>
+                <img src="/finance-3d.webp" loading="lazy" alt="Invoice documents, calculator and payment records"/>
                 <div><h3>Business operations & finance</h3><p>From approved purchase to reconciled payment.</p></div>
               </div>
               <div className="of-capability-grid">{[capabilities[0], capabilities[2], capabilities[3], capabilities[4], capabilities[5]].map(({icon: Icon, title, detail}) => <article className="of-capability" key={title}><div className="of-card-icon"><Icon size={21}/></div><div><h3>{title}</h3><p>{detail}</p></div></article>)}</div>
             </div>
             <div className="of-feature-group of-feature-group--retail">
               <div className="of-feature-intro">
-                <img src="/warehouse-editorial.webp" loading="lazy" alt="Architectural illustration of a warehouse and dispatch center"/>
+                <img src="/logistics-3d.webp" loading="lazy" alt="Architectural illustration of a warehouse and dispatch center"/>
                 <div><h3>Fulfillment & storefront</h3><p>From product selection through accountable dispatch.</p></div>
               </div>
               <div className="of-capability-grid">{[capabilities[1], capabilities[6], capabilities[7]].map(({icon: Icon, title, detail}) => <article className="of-capability" key={title}><div className="of-card-icon"><Icon size={21}/></div><div><h3>{title}</h3><p>{detail}</p></div></article>)}</div>

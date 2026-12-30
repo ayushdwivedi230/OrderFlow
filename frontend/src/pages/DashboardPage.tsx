@@ -85,7 +85,7 @@ export function DashboardPage({
           <h1>Fulfillment overview</h1>
           <p>Orders, exceptions, and the state of your inventory.</p>
         </div>
-        <img src="/procurement-editorial.webp" alt="" />
+        <img src="/logistics-3d.webp" alt="" />
         <div className="of-overview__actions">
           {onNavigateToCreate && <Button variant="primary" leftIcon={<Plus size={15} />} onClick={onNavigateToCreate}>New order</Button>}
         </div>

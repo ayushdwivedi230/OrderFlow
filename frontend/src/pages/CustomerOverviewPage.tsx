@@ -26,7 +26,7 @@ export function CustomerOverviewPage({ onBrowseCatalog, onCreateWithSku, onViewO
           <p>Find what you need and follow your orders through dispatch.</p>
           <button className="of-btn of-btn--primary" onClick={onBrowseCatalog}><ShoppingBag size={16} /> Browse products</button>
         </div>
-        <img src="/doorstep-editorial.webp" alt="Packages at a doorstep beside a delivery van" />
+        <img src="/logistics-3d.webp" alt="3D illustration of parcels and delivery trucks at a distribution hub" />
       </section>
       <section className="of-panel">
         <div className="of-panel__heading"><h2>Your recent orders</h2><button className="of-text-action" onClick={onViewNotifications}>Order updates <ArrowRight size={15} /></button></div>

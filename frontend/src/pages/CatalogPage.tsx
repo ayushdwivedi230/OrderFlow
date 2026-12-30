@@ -235,8 +235,8 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="w-14 h-14 rounded-[10px] bg-[var(--bg-hover)] border border-[var(--border-default)] flex items-center justify-center shrink-0">
-                      <CategoryProductIllustration category={p.category} className="w-11 h-11" />
+                    <div className="of-catalog-image w-28 h-24 rounded-[7px] bg-[var(--bg-hover)] border border-[var(--border-default)] flex items-center justify-center shrink-0">
+                      <CategoryProductIllustration category={p.category} className="w-full h-full" />
                     </div>
                     <div className="flex flex-col items-end gap-1">
                       <StatusBadge status={statusStr} />

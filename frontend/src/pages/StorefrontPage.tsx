@@ -6,6 +6,7 @@ import {
   placeStorefrontOrder, registerAccount,
 } from "../api";
 import { OrderFlowLogo } from "../components/layout/OrderFlowLogo";
+import { CategoryProductIllustration } from "../components/illustrations/LogisticsIllustrations";
 import type { StorefrontCheckout, StorefrontPurchase } from "../types/storefront";
 
 const money = (amount: number) => new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(amount);
@@ -108,7 +109,7 @@ export default function StorefrontPage({ slug, identity }: { slug: string; ident
     `${product.name} ${product.sku}`.toLowerCase().includes(search.trim().toLowerCase())
   ) ?? [];
 
-  return <main className="of-ws of-shop" style={{ "--merchant-accent": data?.accent ?? "#286253" } as CSSProperties}>
+  return <main className="of-ws of-shop" style={{ "--merchant-accent": data?.accent ?? "#ff9900" } as CSSProperties}>
     <header className="of-ws-header">
       <a href="#/" aria-label="OrderFlow home"><OrderFlowLogo /></a>
       <a className="of-text-action" href="#/"><ArrowLeft size={16} /> OrderFlow home</a>
@@ -139,6 +140,7 @@ export default function StorefrontPage({ slug, identity }: { slug: string; ident
           {catalogProducts.length === 0 && <p className="of-ws-panel">No products match this view.</p>}
           <ul className="of-shop-grid">
             {catalogProducts.map((product) => <li className="of-ws-panel" key={product.sku}>
+              <div className="of-shop-product-art"><CategoryProductIllustration category={product.category} className="w-full h-full"/></div>
               {product.category && <p>{product.category}</p>}
               <h2>{product.name}</h2>
               {product.description && <p>{product.description}</p>}

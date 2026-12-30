@@ -16,6 +16,12 @@ test("owner creates a workspace and an invited operator joins its private catalo
   await page.goto("/#/sign-in/company");
   await signUpCompany(page, `owner-${stamp}@workspaces.test`);
   await expect(page.getByRole("heading", { name: "Choose a workspace" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "3D illustration of a business office and fulfillment operations" })).toBeVisible();
+  await page.getByRole("button", { name: "Dark", exact: true }).click();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  await expect(page.getByRole("button", { name: "Dark", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Light", exact: true }).click();
+  await expect(page.locator("html")).toHaveClass(/light/);
   await page.getByLabel("Company name").fill(name);
   await page.getByLabel("Industry").fill("Distribution");
   await page.getByRole("button", { name: "Create workspace", exact: true }).click();

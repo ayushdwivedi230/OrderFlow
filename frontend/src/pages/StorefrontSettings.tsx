@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ExternalLink } from "lucide-react";
+import { Check, ExternalLink, Palette, ShoppingBag } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   dispatchMerchantOrder, duplicateWorkspaceProduct, editWorkspaceProduct, fetchMerchantOrders, fetchProducts, fetchStorefrontProfile,
@@ -7,6 +7,31 @@ import {
 } from "../api";
 import type { StorefrontProfile } from "../types/storefront";
 import type { CompanyWorkspace } from "../types/workspaces";
+
+const accentChoices = [
+  { name: "Golden amber", value: "#ff9900" },
+  { name: "Midnight navy", value: "#232f3e" },
+  { name: "Slate", value: "#54687b" },
+  { name: "Deep orange", value: "#bd5700" },
+] as const;
+
+function StoreAccentPicker({ initial, company }: { initial: string; company: string }) {
+  const [accent, setAccent] = useState(initial);
+  return <fieldset className="of-store-theme">
+    <legend><Palette size={16}/> Store theme</legend>
+    <div className="of-store-preview" style={{borderTopColor:accent}}>
+      <div><ShoppingBag size={18}/><strong>{company}</strong></div>
+      <div className="of-store-preview-products"><span/><span/><span/></div>
+      <div className="of-store-preview-bottom" style={{backgroundColor:accent}}/>
+    </div>
+    <div className="of-store-presets" role="group" aria-label="Brand accent presets">
+      {accentChoices.map((choice) => <button key={choice.value} type="button" aria-pressed={accent.toLowerCase() === choice.value} onClick={() => setAccent(choice.value)}>
+        <span style={{background:choice.value}}/><span>{choice.name}</span>{accent.toLowerCase() === choice.value && <Check size={14}/>}
+      </button>)}
+    </div>
+    <label>Brand accent<input name="accent" type="color" value={accent} onChange={e => setAccent(e.target.value)}/></label>
+  </fieldset>;
+}
 
 export function StorefrontSettings({ workspace }: { workspace: CompanyWorkspace }) {
   const qc = useQueryClient();
@@ -67,7 +92,7 @@ export function StorefrontSettings({ workspace }: { workspace: CompanyWorkspace 
           <option value="US">United States</option><option value="IN">India</option>
         </select></label>
         <label>Business timezone<input name="timezone" required defaultValue={values?.timezone ?? "UTC"} /></label>
-        <label>Brand accent<input name="accent" type="color" defaultValue={values?.accent ?? "#286253"} /></label>
+        <StoreAccentPicker key={values?.accent ?? "default"} initial={values?.accent ?? "#ff9900"} company={workspace.name}/>
         <label>Flat shipping fee (USD)<input name="shipping_fee" required type="number" min="0" step="0.01" defaultValue={values?.shipping_fee ?? "0.00"} /></label>
         <label>Tax percentage on merchandise<input name="tax_percent" required type="number" min="0" max="100" step="0.01" defaultValue={values?.tax_percent ?? "0.00"} /></label>
         <label className="of-shop-publish"><input name="published" type="checkbox" defaultChecked={values?.published} /> Publish storefront</label>

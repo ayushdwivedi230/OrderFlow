@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from "react";
-import { ArrowLeft, Building2, Check, Copy, Plus, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, Check, Copy, Moon, Package, Plus, Settings2, ShieldCheck, Sun, UserRoundPlus, Users } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   changeCompanyRole, createCompanyWorkspace, createWorkspaceCustomer, createWorkspaceProduct,
@@ -8,6 +8,7 @@ import {
 } from "../api";
 import { StorefrontSettings } from "./StorefrontSettings";
 import { OrderFlowLogo } from "../components/layout/OrderFlowLogo";
+import { useTheme } from "../context/themeStore";
 import type { CompanyWorkspace, WorkspaceInput, WorkspaceRole } from "../types/workspaces";
 
 const roles: { value: WorkspaceRole; label: string; description: string }[] = [
@@ -40,8 +41,41 @@ function WorkspaceFields({ workspace }: { workspace?: CompanyWorkspace }) {
   </>;
 }
 
+const panelDesign = {
+  "Your workspaces": { icon: Building2, tone: "navy" },
+  "Set up a new workspace": { icon: Plus, tone: "amber" },
+  "Workspace settings": { icon: Settings2, tone: "navy" },
+  "Invite an employee": { icon: UserRoundPlus, tone: "amber" },
+  "Members and permissions": { icon: ShieldCheck, tone: "navy" },
+  "Add a product": { icon: Package, tone: "amber" },
+  "Add a customer": { icon: Users, tone: "navy" },
+  "Join a company workspace": { icon: Users, tone: "amber" },
+} as const;
+
 function Panel({ title, children }: { title: string; children: ReactNode }) {
-  return <section className="of-ws-panel"><h2>{title}</h2>{children}</section>;
+  const design = panelDesign[title as keyof typeof panelDesign];
+  const Icon = design?.icon ?? Building2;
+  return <section className="of-ws-panel of-ws-rich-panel" data-tone={design?.tone ?? "navy"}>
+    <h2 className="of-ws-panel-title"><span className="of-ws-panel-icon"><Icon size={20} aria-hidden="true"/></span>{title}</h2>
+    {children}
+  </section>;
+}
+
+function AppearancePicker() {
+  const { theme, toggleTheme } = useTheme();
+  return <section className="of-ws-panel of-ws-appearance" aria-labelledby="workspace-appearance">
+    <div><h2 id="workspace-appearance">Workspace appearance</h2><p>Choose how OrderFlow looks on this device.</p></div>
+    <div className="of-theme-grid" role="group" aria-label="Workspace appearance">
+      {(["light", "dark"] as const).map((option) => {
+        const Icon = option === "light" ? Sun : Moon;
+        return <button key={option} type="button" data-theme={option} aria-pressed={theme === option}
+          className="of-theme-tile" onClick={() => { if (theme !== option) toggleTheme(); }}>
+          <span className="of-theme-preview" aria-hidden="true"><i/><span><b/><em/><em/><strong/></span></span>
+          <span className="of-theme-label"><Icon size={17}/>{option === "light" ? "Light" : "Dark"}{theme === option && <Check size={17}/>}</span>
+        </button>;
+      })}
+    </div>
+  </section>;
 }
 
 export default function WorkspacesPage({
@@ -87,15 +121,30 @@ export default function WorkspacesPage({
     return { name: data.name, industry: data.industry, slug: data.slug };
   }
 
-  return <main className="of-ws">
+  return <main className="of-ws of-company-hub">
     <header className="of-ws-header">
       <a href="#/" aria-label="OrderFlow home"><OrderFlowLogo /></a>
       <button type="button" className="of-text-action" onClick={onBack}><ArrowLeft size={16} /> Back to app</button>
     </header>
-    <div className="of-ws-intro">
-      <p className="of-kicker"><Building2 size={15} /> Company workspaces</p>
-      <h1>{selected ? selected.name : "Choose a workspace"}</h1>
-      <p>Signed in as {email}</p>
+    <section className="of-ws-intro of-company-hero">
+      <div className="of-company-hero-copy">
+        <p className="of-kicker"><Building2 size={16} /> Company workspaces</p>
+        <h1>{selected ? selected.name : "Choose a workspace"}</h1>
+        <p>{selected ? `${selected.industry} · ${selected.role} access` : "Create a company or choose an existing workspace to manage operations."}</p>
+        <small>Signed in as {email}</small>
+        <div className="of-company-hero-actions">
+          <button type="button" className="of-btn of-btn--primary" onClick={() => { if (selected) onBack(); else document.getElementById("company-workspace-list")?.scrollIntoView({behavior:"smooth"}); }}>
+            {selected ? "Open operations" : workspaces.length ? "View workspaces" : "Set up company"} <ArrowRight size={16}/>
+          </button>
+          {workspaces.length > 0 && <button type="button" className="of-btn of-btn--outline" onClick={() => { setCreating(true); document.getElementById("company-workspace-list")?.scrollIntoView({behavior:"smooth"}); }}><Plus size={16}/> New workspace</button>}
+        </div>
+      </div>
+      <img src="/workspace-3d.webp" alt="3D illustration of a business office and fulfillment operations" fetchPriority="high"/>
+    </section>
+    <div className="of-company-summary" aria-label="Workspace summary">
+      <div><span className="of-company-stat-icon"><Building2 size={21}/></span><div><small>Available workspaces</small><strong>{loading ? "—" : workspaces.length}</strong></div></div>
+      <div><span className="of-company-stat-icon"><ShieldCheck size={21}/></span><div><small>Current access</small><strong className="capitalize">{selected?.role ?? "Not selected"}</strong></div></div>
+      <div><span className="of-company-stat-icon"><Package size={21}/></span><div><small>Business industry</small><strong>{selected?.industry ?? "Choose a company"}</strong></div></div>
     </div>
 
     {(error || loadError) && <p className="of-form__error" role="alert">{error || loadError}</p>}
@@ -109,13 +158,13 @@ export default function WorkspacesPage({
       </div>
     </Panel>}
 
-    <div className="of-ws-grid">
+    <div className="of-ws-grid" id="company-workspace-list">
       <Panel title="Your workspaces">
         {loading && <p aria-live="polite">Loading workspaces…</p>}
-        {!loading && workspaces.length === 0 && <p>Create your first workspace or open an invitation from a workspace owner.</p>}
+        {!loading && workspaces.length === 0 && <div className="of-ws-empty-company"><img src="/logistics-3d.webp" loading="lazy" alt="3D distribution hub"/><p>Create your first workspace or open an invitation from a workspace owner.</p></div>}
         <ul className="of-ws-list">
           {workspaces.map((workspace) => <li key={workspace.id}>
-            <div><strong>{workspace.name}</strong><small>{workspace.industry} · {workspace.role}</small></div>
+            <div className="of-ws-company-entry"><span className="of-company-avatar" aria-hidden="true">{workspace.name.trim().slice(0,2).toUpperCase()}</span><div><strong>{workspace.name}</strong><small>{workspace.industry} · {workspace.role}</small></div></div>
             <button type="button" className="of-btn of-btn--outline" onClick={() => onOpened(workspace)}>Open</button>
           </li>)}
         </ul>
@@ -145,6 +194,8 @@ export default function WorkspacesPage({
         </form>
       </Panel>}
     </div>
+
+    <AppearancePicker />
 
     {owner && <div className="of-ws-grid">
       <Panel title="Invite an employee">
